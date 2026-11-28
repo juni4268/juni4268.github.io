@@ -651,3 +651,7 @@
 
 /* 예전의 단색 도형은 쓰지 않는다. 남겨 두면 배경 그림(grain.js)이 준비되기 전까지 잠깐 보였다가 사라진다. */
 .portfolio-profile::before { display: none; }
+
+/* 밝은 테마의 상세 페이지: 모양의 푸른색이 진해서 글자 뒤에서 눈에 띄므로 절반쯤으로 옅게 한다(메인은 그대로) */
+:root[data-theme="light"] .project-hero::before { opacity: .48; }
+:root[data-theme="light"] .project-hero::after { opacity: .22; }
