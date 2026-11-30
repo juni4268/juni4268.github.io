@@ -46,12 +46,14 @@ for (const section of document.querySelectorAll(".project-section")) {
   }
 
   reset.addEventListener("click", () => {
-    selectedButton?.setAttribute("aria-pressed", "false");
+    const previousButton = selectedButton;
     selectedButton = undefined;
+    previousButton?.setAttribute("aria-pressed", "false");
     video.loop = false;
     video.src = full.src;
     video.setAttribute("aria-label", full.label);
     caption.textContent = full.caption;
+    if (document.activeElement === reset) previousButton?.focus();
     reset.hidden = true;
   });
 }
