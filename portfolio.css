@@ -200,7 +200,7 @@
 .profile-records dd, .profile-field-body { margin: 0; display: grid; gap: .16rem; line-height: 1.5; }
 .profile-records strong, .profile-education strong { font-size: clamp(.94rem, 2.05vw, 1.3rem); font-weight: 820; }
 .profile-dates { margin-top: .23rem; }
-.profile-tagline { margin: -.1em 0 1.1em; font-size: clamp(1rem, 2.1vw, 1.3rem); font-weight: 750; letter-spacing: 0; }
+.profile-tagline { margin: -.1em 0 1.1em; font-size: clamp(1rem, 2.1vw, 1.3rem); font-weight: 750; letter-spacing: 0; text-wrap: balance; }
 
 /* 메인의 참여 작품: 첫 작품은 이미지 카드, 나머지는 한 줄씩 */
 .featured-body { gap: clamp(.7rem, 1.6vw, 1.1rem); }
@@ -252,7 +252,7 @@
 }
 .featured-tech { color: var(--soft); font-size: var(--fs-sub); font-weight: 780; }
 .featured-role { padding-left: .9rem; border-left: 1px solid var(--rule); font-size: var(--fs-sub); font-weight: 700; }
-.featured-summary { margin-top: .3rem; color: var(--soft); font-size: var(--fs-sub); line-height: 1.55; }
+.featured-summary { margin-top: .3rem; color: var(--soft); font-size: var(--fs-sub); line-height: 1.55; text-wrap: balance; }
 .featured-action {
   justify-self: start;
   margin-top: .15rem;
