@@ -370,6 +370,22 @@
 }
 .portfolio-work-layout img { height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #231a22; }
 .portfolio-work-copy > p { margin-bottom: .95rem; }
+.project-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; }
+.project-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .45rem .85rem;
+  border: 1px solid var(--soft);
+  color: var(--ink);
+  font-size: var(--fs-sub);
+  font-weight: 750;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.project-actions .project-action-primary { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.project-actions a:hover { border-color: var(--ink); text-decoration: underline; }
 
 @media (max-width: 680px) {
   .portfolio-profile, .portfolio-work-layout { grid-template-columns: minmax(0, 1fr); }
@@ -498,8 +514,6 @@
   /* 작품 카드: 엔진과 담당을 두 줄로 나눠서, 담당이 긴 작품만 줄이 바뀌어 높이가 달라지는 일이 없게 한다 */
   .featured-copy { grid-template-columns: minmax(0, 1fr); }
   .featured-role { padding-left: 0; border-left: 0; }
-  /* 저장소 주소에서 github.com/ 을 줄여 화살표만 다음 줄로 떨어지지 않게 한다 */
-  .url-host { display: none; }
 }
 
 /* 넓은 화면: 연락처의 구분선을 글자 길이까지만 둔다(가운데 빛 그림 쪽으로 뻗지 않게) */

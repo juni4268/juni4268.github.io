@@ -54,7 +54,7 @@ function page(project) {
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../plain.css?v=cool-1">
-  <link rel="stylesheet" href="../portfolio.css?v=hero-3">
+  <link rel="stylesheet" href="../portfolio.css?v=work-buttons">
   <script type="module" src="../dock.js?v=hero-2"></script>
 </head>
 <body class="home-page portfolio-page portfolio-nav-page portfolio-detail-page">
@@ -95,11 +95,11 @@ function projectNavigation(prefix, activeSlug) {
   <button type="button" class="theme-toggle" aria-label="밝은 화면으로 전환"><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>`;
 }
 
-// projects.json의 repo(선택)는 공개 코드 저장소 주소다. 있으면 상세 페이지에 '코드' 행을 붙인다.
-function repoRecord(project) {
+function projectActions(project) {
   if (!project.repo) return '';
-  const label = project.repo.replace(/^https:\/\//, '');
-  return `\n          <div><dt>코드</dt><dd><a href="${html(project.repo)}">${html(label)} <span aria-hidden="true">↗</span></a></dd></div>`;
+  return `\n        <div class="project-actions">
+          <a class="project-action-primary" href="${html(project.repo)}">코드 보기</a>
+        </div>`;
 }
 
 function detail(project) {
@@ -113,8 +113,8 @@ function detail(project) {
       <div class="portfolio-work-copy">
         <p>${html(project.description)}</p>
         <dl class="profile-records">
-          <div><dt>담당</dt><dd>${html(project.role)}</dd></div>${repoRecord(project)}
-        </dl>
+          <div><dt>담당</dt><dd>${html(project.role)}</dd></div>
+        </dl>${projectActions(project)}
       </div>
     </div>
   </main>`;
