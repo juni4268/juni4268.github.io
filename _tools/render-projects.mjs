@@ -134,6 +134,7 @@ function featured() {
               <span class="featured-tech">${html(project.tech)}</span>
               <span class="featured-role">${html(project.role)}</span>
               <span class="featured-summary">${html(project.description)}</span>
+              <span class="featured-action">작품 보기</span>
             </span>
           </a>`;
   }).join('\n');
