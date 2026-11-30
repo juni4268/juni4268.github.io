@@ -60,7 +60,7 @@ function page(project) {
 <body class="home-page portfolio-page portfolio-nav-page portfolio-detail-page">
 <div class="page">
   <header class="site-head">
-    <a class="me" href="../">최준이</a>
+    <a class="me" href="../">메인으로</a>
   </header>
 ${projectRail(project.slug)}
 ${detail(project)}
