@@ -150,12 +150,6 @@ ${tabs}
       </ul>`;
 }
 
-function write(slug, contents) {
-  const directory = new URL(slug + '/', root);
-  mkdirSync(directory, { recursive: true });
-  writeFileSync(new URL('index.html', directory), contents, 'utf8');
-}
-
 function updateSlot(contents, name, markup, file) {
   const start = `  <!-- portfolio-${name}:start -->`;
   const end = `  <!-- portfolio-${name}:end -->`;
@@ -165,16 +159,15 @@ function updateSlot(contents, name, markup, file) {
   return contents.slice(0, from) + start + '\n' + markup + '\n' + contents.slice(to);
 }
 
-function updateCustomPage(file, prefix, activeSlug) {
-  const target = new URL(file, root);
-  let contents = readFileSync(target, 'utf8');
+function renderCustomPage(file, prefix, activeSlug) {
+  let contents = readFileSync(new URL(file, root), 'utf8');
   contents = updateSlot(contents, 'navigation', projectNavigation(prefix, activeSlug), file);
   if (!activeSlug) contents = updateSlot(contents, 'featured', featured(), file);
   if (activeSlug) contents = updateSlot(contents, 'rail', projectRail(activeSlug), file);
-  writeFileSync(target, contents, 'utf8');
+  return contents;
 }
 
-write('projects', `<!doctype html>
+const projectsIndex = `<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -187,10 +180,20 @@ write('projects', `<!doctype html>
   <a href="../${firstProject}/">참여 작품 보기</a>
 </body>
 </html>
-`);
+`;
 
-updateCustomPage('index.html', './');
+const pages = [
+  ['projects/index.html', projectsIndex],
+  ['index.html', renderCustomPage('index.html', './')],
+];
 for (const project of projects) {
-  if (project.customDetail) updateCustomPage(project.slug + '/index.html', '../', project.slug);
-  else write(project.slug, page(project));
+  const file = project.slug + '/index.html';
+  const contents = project.customDetail ? renderCustomPage(file, '../', project.slug) : page(project);
+  pages.push([file, contents]);
+}
+
+for (const [file, contents] of pages) {
+  const target = new URL(file, root);
+  mkdirSync(new URL('.', target), { recursive: true });
+  writeFileSync(target, contents, 'utf8');
 }
