@@ -141,7 +141,6 @@ function featured() {
     `        <li><a${project.upcoming ? ' class="is-upcoming"' : ''} href="./${project.slug}/" data-work="${project.slug}"${index ? '' : ' aria-current="true"'}><strong>${html(project.name)}</strong><span>${html(project.tech)}</span></a></li>`).join('\n');
 
   return `      <div class="featured-stage">
-        <span class="featured-hint" aria-hidden="true">눌러서 자세히 보기</span>
         <div class="featured-tilt">
 ${cards}
         </div>
