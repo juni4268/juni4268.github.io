@@ -16,12 +16,13 @@ for (const section of document.querySelectorAll(".project-section.has-doc")) {
   if (!toggle || !summary || !doc) continue;
 
   const swap = (showDoc) => {
+    const outgoingView = showDoc ? summary : doc;
+    for (const video of outgoingView.querySelectorAll("video")) video.pause();
     summary.hidden = showDoc;
     doc.hidden = !showDoc;
     section.classList.toggle("is-doc", showDoc);
     toggle.setAttribute("aria-pressed", String(showDoc));
     toggle.textContent = showDoc ? "요약으로" : "구현 방식";
-    if (showDoc) section.querySelector("video")?.pause();
     if (section.getBoundingClientRect().top < 0) section.scrollIntoView({ block: "start", behavior: "instant" });
   };
 
