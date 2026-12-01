@@ -81,13 +81,40 @@ if (head && sectionLinks.length) {
     }
   };
   let marked = -1;
+  let requested = -1;
+  let reachedTarget = false;
+  let jumpTimer;
+  const destinationFor = (target, scrollTop, maxScroll) => {
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    return Math.min(maxScroll, Math.max(0, scrollTop + target.getBoundingClientRect().top - margin));
+  };
   const mark = () => {
-    // 화면 위에서 40% 지점을 지난 섹션 가운데 가장 아래 것이 지금 읽는 섹션이다.
-    // 페이지 맨 아래에 닿으면 마지막 섹션으로 친다(짧은 마지막 섹션은 그 지점까지 올라오지 못하므로).
-    const line = Math.max(head.getBoundingClientRect().bottom + 24, window.innerHeight * .4);
+    const height = root.clientHeight;
+    const scrollTop = window.scrollY;
+    const maxScroll = Math.max(0, root.scrollHeight - height);
+    const remaining = Math.max(0, maxScroll - scrollTop);
+
+    // 끝에 가까우면 읽는 기준선을 내려, 위로 충분히 올라오지 못하는 섹션도 표시한다.
+    const line = Math.max(head.getBoundingClientRect().bottom + 24, height * .4, height - 2 * remaining);
     let current = -1;
     sections.forEach((section, index) => { if (section && section.getBoundingClientRect().top <= line) current = index; });
-    if (window.scrollY + window.innerHeight >= root.scrollHeight - 4) current = sections.length - 1;
+
+    const target = sections[requested];
+    if (target) {
+      // 목차로 이동한 위치에서는 화면에 다음 섹션까지 보여도 고른 섹션을 표시한다.
+      const atDestination = Math.abs(scrollTop - destinationFor(target, scrollTop, maxScroll)) <= 4;
+      if (atDestination) {
+        reachedTarget = true;
+        clearTimeout(jumpTimer);
+        jumpTimer = undefined;
+      }
+      if (jumpTimer !== undefined || atDestination) {
+        current = requested;
+      } else if (reachedTarget) {
+        requested = -1;
+        reachedTarget = false;
+      }
+    }
     if (current === marked) return;
     marked = current;
     sectionLinks.forEach((link, index) => {
@@ -98,7 +125,37 @@ if (head && sectionLinks.length) {
     const link = sectionLinks[current];
     if (link && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: link.offsetLeft - nav.offsetLeft - 16, behavior: "smooth" });
   };
-  measure(); mark();
+  const finishJump = () => {
+    if (jumpTimer === undefined) return;
+    clearTimeout(jumpTimer);
+    jumpTimer = undefined;
+    mark();
+    if (!reachedTarget) requested = -1;
+  };
+  const requestSection = (index, jump = false) => {
+    clearTimeout(jumpTimer);
+    jumpTimer = jump ? setTimeout(finishJump, 1000) : undefined;
+    requested = index;
+    reachedTarget = false;
+    mark();
+  };
+  const markFromHash = () => requestSection(sectionLinks.findIndex(link => link.hash === location.hash));
+
+  sectionLinks.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      const target = sections[index];
+      if (!target || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.hash !== location.hash) history.pushState(null, "", link.hash);
+      requestSection(index, true);
+      const scrollTop = window.scrollY;
+      const maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
+      const destination = destinationFor(target, scrollTop, maxScroll);
+      if (Math.abs(scrollTop - destination) > 4) window.scrollTo({ top: destination });
+    });
+  });
+  measure(); markFromHash();
+  window.addEventListener("hashchange", markFromHash);
   window.addEventListener("resize", () => { measure(); mark(); });
   window.addEventListener("scroll", mark, { passive: true });
   document.fonts?.ready.then(() => { measure(); mark(); });
