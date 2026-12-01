@@ -253,9 +253,9 @@ return true;</code></pre>
       </table>
       </div>
       <div class="section-view section-doc" data-view="doc" id="boss-one-doc" hidden>
-        <h3>내려찍기만 반복하던 문제</h3>
-        <p>5분 시연을 준비하면서 구간별 시간을 기록하며 직접 플레이했습니다. 그 과정에서 내려찍기가 반복해서 선택되어 다른 공격이 나오지 않는 상황을 발견했습니다.</p>
-        <p>아직 나오지 않은 공격을 먼저 고르고, 가장 위협적인 패턴인 과부하(Overdrive)는 첫 순환의 마지막에 나오도록 조건을 정했습니다.</p>
+        <h3>첫 순환의 패턴 선택</h3>
+        <p>플레이테스트 중 양손 내려찍기가 반복돼 다른 공격이 나오지 않는 경우를 확인했습니다.</p>
+        <p>첫 순환에서는 아직 실행되지 않은 패턴을 우선하고, 과부하는 나머지 패턴이 나온 뒤에 선택하도록 규칙을 바꿨습니다.</p>
         <details class="code-block">
           <summary>패턴 선택 코드 <span class="code-file">Boss1PatternSelector.cs</span></summary>
           <pre><code>// Overdrive requests a refill Slam; show every other active pattern before that sequence.
@@ -275,10 +275,10 @@ private bool IsCandidate(Boss1PatternBase pattern, Boss1Controller owner, bool p
     &amp;&amp; IsEligible(pattern, owner) &amp;&amp; (!preferUnseen || !presentedPatterns.Contains(pattern));</code></pre>
           <p class="code-source"><a href="https://github.com/juni4268/SteamHeart-Portfolio/blob/main/Assets/Scripts/Boss/Boss1/Core/Boss1PatternSelector.cs">Assets/Scripts/Boss/Boss1/Core/Boss1PatternSelector.cs</a></p>
         </details>
-        <p>수정 후 패턴 선택 관련 <a href="https://github.com/juni4268/SteamHeart-Portfolio/blob/main/Assets/Editor/Tests/Boss1/Boss1PatternPresentationTests.cs">테스트 8개</a>가 통과했습니다.</p>
+        <p>수정 후 <a href="https://github.com/juni4268/SteamHeart-Portfolio/blob/main/Assets/Editor/Tests/Boss1/Boss1PatternPresentationTests.cs">패턴 선택 테스트 8개</a>가 통과했습니다.</p>
         <h3>지나갈 수 없는 잔해 틈</h3>
         <p>잔해 사이에 틈이 있어 보이는데 캐릭터가 지나가지 못하는 문제를 발견했습니다.</p>
-        <p>잔해를 서로 붙이거나, 캐릭터가 통과할 만큼 간격을 확보한다는 규칙을 제안했습니다. 낙하 위치를 정할 때 플레이어 폭보다 좁은 틈은 붙이고, 그보다 넓은 틈만 남깁니다.</p>
+        <p>잔해를 배치할 때 플레이어가 통과하기에 좁은 틈은 닫고, 통과할 수 있는 간격만 남겼습니다.</p>
         <details class="code-block">
           <summary>잔해 간격 코드 <span class="code-file">Boss1DebrisField.cs</span></summary>
           <pre><code>float spacing = debrisWidth + Physics2D.defaultContactOffset * 2f;

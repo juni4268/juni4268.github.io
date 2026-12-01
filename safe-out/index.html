@@ -222,7 +222,7 @@ void ACPREventBase::OnTimerExpired()
       </div>
       <div class="section-view section-doc" data-view="doc" id="fire-doc" hidden>
         <h3>소화 가능한 대상</h3>
-        <p>화재 이벤트가 여러 개로 늘면서 코드를 개편했습니다. 이때 소화기에는 인터페이스가 잘 맞는다고 보고, 소화할 수 있는 대상이 인터페이스 하나를 구현하게 했습니다. 함수는 소화량과 소화기 종류를 받습니다.</p>
+        <p>화재 종류가 늘어나면서 소화기는 공통 인터페이스로 소화량과 소화기 종류를 전달하고, 각 화재가 맞는 소화기인지 판단하도록 했습니다.</p>
         <details class="code-block">
           <summary>소화 인터페이스 코드 <span class="code-file">CPRExtinguishable.h</span></summary>
           <pre><code>class PROJECT_CPR_API ICPRExtinguishable
